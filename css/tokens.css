@@ -1,0 +1,44 @@
+/* ==========================================================================
+   TOKENS VISUALES DE BRINGUI (Jarabacoa, RD)
+   Cambia un color o tipografía aquí y se actualiza automáticamente en toda la web.
+   ========================================================================== */
+
+:root {
+  /* Colores de fondo */
+  --bg-studio: #ffffff;
+  --bg-porcelain: #f6f7f9;
+  --bg-obsidian: #111214;
+  --bg-obsidian-card: #181a1e;
+
+  /* Bordes */
+  --border-light: #e6e8ec;
+  --border-subtle: #eceef2;
+  --border-dark: rgba(255, 255, 255, 0.14);
+
+  /* Textos */
+  --ink-primary: #111214;
+  --ink-secondary: #4b515c;
+  --ink-on-dark: #ffffff;
+  --ink-on-dark-muted: rgba(255, 255, 255, 0.84);
+
+  /* Naranja oficial de Bringui (exacto de bringui.com) */
+  --brand-orange: #ff7a1a;
+  --brand-orange-mid: #f97316;
+  --brand-orange-hover: #ea580c;
+  --brand-orange-soft: #fff4ec;
+
+  /* Estados */
+  --status-ok: #15803d;
+
+  /* Tipografía */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Albert Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Curvas de animación rápidas (principios de Emil Kowalski / animations.dev) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Medidas globales */
+  --container-max: 1200px;
+  --nav-height: 64px;
+}

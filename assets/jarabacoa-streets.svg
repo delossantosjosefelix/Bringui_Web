@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" fill="none">
+  <!-- Ríos Yaque del Norte y Jimenoa (Jarabacoa, La Vega) -->
+  <g stroke="rgba(182, 198, 218, 0.42)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M-20 510 C 90 480, 175 430, 265 385 C 335 350, 395 295, 470 220 C 525 165, 585 105, 650 -20" stroke-width="14" />
+    <path d="M510 720 C 518 625, 555 545, 540 445 C 525 360, 495 300, 470 220" stroke-width="10" />
+    <path d="M470 220 C 540 185, 610 155, 675 95" stroke-width="7" />
+  </g>
+
+  <!-- Calles secundarias y manzanas del casco urbano (Parque Duarte / Centro) -->
+  <g stroke="rgba(186, 196, 210, 0.42)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Cuadrícula urbana central -->
+    <path d="M315 265 L 525 255 M310 295 L 530 285 M305 325 L 535 315 M312 355 L 522 345 M325 385 L 510 375 M340 412 L 495 404" />
+    <path d="M342 238 L 352 428 M376 234 L 385 432 M410 232 L 418 430 M444 235 L 450 426 M478 238 L 484 420 M510 244 L 514 405" />
+
+    <!-- Vías barriales y residenciales (Estancia Nueva, La Confluencia, Yerba Buena, Pinar Quemado) -->
+    <path d="M120 155 C 185 182, 235 205, 315 265" />
+    <path d="M165 235 C 220 250, 265 268, 310 295" />
+    <path d="M140 375 C 205 360, 260 365, 312 355" />
+    <path d="M205 470 C 265 445, 310 425, 352 428" />
+    <path d="M484 420 C 565 445, 650 478, 765 535" />
+    <path d="M535 315 C 625 310, 710 325, 830 360" />
+    <path d="M525 255 C 605 230, 690 212, 810 182" />
+    <path d="M510 244 C 540 190, 575 135, 625 85" />
+    <path d="M275 120 C 310 165, 330 205, 342 238" />
+    <path d="M390 105 C 405 155, 412 195, 410 232" />
+    <path d="M460 115 C 455 160, 448 195, 444 235" />
+    <path d="M615 480 C 660 410, 705 350, 760 285" />
+    <path d="M645 585 C 695 545, 745 505, 825 465" />
+    <path d="M250 565 C 325 535, 395 495, 450 426" />
+  </g>
+
+  <!-- Borde sutil de avenidas principales -->
+  <g stroke="rgba(182, 192, 206, 0.45)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M-20 315 C 120 310, 235 288, 342 278 C 445 268, 560 250, 715 190 C 795 160, 855 135, 920 115" />
+    <path d="M355 -20 C 385 110, 412 215, 418 330 C 425 455, 390 570, 340 720" />
+    <path d="M444 345 C 515 420, 600 505, 710 615 C 765 668, 825 695, 920 715" />
+    <path d="M-20 620 C 110 560, 215 495, 325 385" />
+    <path d="M195 -20 C 260 85, 315 170, 376 234" />
+  </g>
+
+  <!-- Avenidas principales en blanco limpio (Av. Independencia, Federico Basilis, Carretera a Constanza / Jimenoa) -->
+  <g stroke="rgba(255, 255, 255, 0.86)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M-20 315 C 120 310, 235 288, 342 278 C 445 268, 560 250, 715 190 C 795 160, 855 135, 920 115" />
+    <path d="M355 -20 C 385 110, 412 215, 418 330 C 425 455, 390 570, 340 720" />
+    <path d="M444 345 C 515 420, 600 505, 710 615 C 765 668, 825 695, 920 715" />
+    <path d="M-20 620 C 110 560, 215 495, 325 385" />
+    <path d="M195 -20 C 260 85, 315 170, 376 234" />
+  </g>
+</svg>
