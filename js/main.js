@@ -69,6 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function initNavbarScroll() {
     const navbar = document.getElementById('main-navbar');
     if (!navbar) return;
+    if (navbar.classList.contains('navbar--solid')) return;
 
     syncNavbarScroll = (scrollTop = window.scrollY) => {
       navbar.classList.toggle('is-scrolled', scrollTop > 36);
@@ -135,15 +136,24 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeIndex = 0;
     let resetTimer = null;
     let cycleStart = performance.now();
-    let inView = true;
+    let inView = !('IntersectionObserver' in window);
+    let rafId = 0;
+    let pausedAt = null;
+    let activeBtn = null;
+    let activeRingFg = null;
 
-    function setRingProgress(btn, progress) {
+    function syncActiveRefs() {
+      activeBtn = section.querySelector('[data-feature-index].is-active');
+      activeRingFg = activeBtn ? activeBtn.querySelector('.feature-ring-fg') : null;
+    }
+
+    function setRingProgress(btn, progress, ringFg = null) {
       if (!btn) return;
       const clamped = Math.max(0, Math.min(1, progress));
       btn.style.setProperty('--progress', clamped.toFixed(3));
-      const ringFg = btn.querySelector('.feature-ring-fg');
-      if (ringFg) {
-        ringFg.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - clamped)).toFixed(2);
+      const fg = ringFg || btn.querySelector('.feature-ring-fg');
+      if (fg) {
+        fg.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - clamped)).toFixed(2);
       }
     }
 
@@ -203,6 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
               alt="Pantalla de ${svc.label} en la app Bringui"
               class="features-screen-img"
               loading="lazy"
+              decoding="async"
             />
           </div>
         `;
@@ -212,13 +223,13 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="screen-card">
             <div class="screen-card-top">
               <span class="screen-card-brand">
-                <img src="assets/logo-camel-orange.png" alt="" width="16" height="16" aria-hidden="true" />
+                <img src="assets/logo-camel-orange.png" alt="" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true" />
                 <span>${svc.label}</span>
               </span>
               <span class="screen-card-pill font-mono-data">${svc.eta}</span>
             </div>
             <div class="screen-card-photo">
-              <img src="${svc.photoSrc}" alt="${svc.photoAlt}" />
+              <img src="${svc.photoSrc}" alt="${svc.photoAlt}" loading="lazy" decoding="async" />
             </div>
             <div>
               <p class="screen-card-title">${svc.merchantTitle}</p>
@@ -250,6 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
           setRingProgress(btn, 0);
         }
       });
+      syncActiveRefs();
     }
 
     function applyTrackTransform(slideIndex, instant = false) {
@@ -276,7 +288,8 @@ document.addEventListener('DOMContentLoaded', () => {
         applyTrackTransform(activeIndex, false);
         updateActiveButtons();
         cycleStart = performance.now();
-        setRingProgress(section.querySelector('[data-feature-index].is-active'), 0);
+        pausedAt = null;
+        setRingProgress(activeBtn, 0, activeRingFg);
         return;
       }
 
@@ -296,44 +309,71 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderColumns();
     renderSlides();
+    syncActiveRefs();
     applyTrackTransform(0, true);
 
-    let lastTick = performance.now();
-
     function tick(now) {
-      const dt = now - lastTick;
-      lastTick = now;
-
-      if (!inView) {
-        cycleStart += dt;
-        window.requestAnimationFrame(tick);
+      if (!inView || document.hidden) {
+        rafId = 0;
         return;
       }
 
       const elapsed = now - cycleStart;
       const progress = Math.max(0, Math.min(1, elapsed / CYCLE_MS));
-      setRingProgress(section.querySelector('[data-feature-index].is-active'), progress);
+      setRingProgress(activeBtn, progress, activeRingFg);
 
       if (elapsed >= CYCLE_MS) {
         goToSlide(activeIndex + 1, false);
       }
 
-      window.requestAnimationFrame(tick);
+      rafId = window.requestAnimationFrame(tick);
     }
 
-    window.requestAnimationFrame(tick);
+    function startLoop() {
+      if (rafId || !inView || document.hidden) return;
+      if (pausedAt !== null) {
+        cycleStart += performance.now() - pausedAt;
+        pausedAt = null;
+      }
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function pauseLoop() {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      if (pausedAt === null) {
+        pausedAt = performance.now();
+      }
+    }
 
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             inView = entry.isIntersecting;
+            if (inView) {
+              startLoop();
+            } else {
+              pauseLoop();
+            }
           });
         },
         { threshold: 0.08 }
       );
       io.observe(section);
+    } else {
+      startLoop();
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        pauseLoop();
+      } else {
+        startLoop();
+      }
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -510,11 +550,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ------------------------------------------------------------------------
      8. MAPA INTERACTIVO MINIMALISTA DE JARABACOA (MAPLIBRE GL + POSITRON)
+     Carga diferida al acercarse a #mapa para no bloquear el arranque inicial.
      ------------------------------------------------------------------------ */
+  let mapLibreLoaderPromise = null;
+
+  function loadMapLibreAssets() {
+    if (window.maplibregl) return Promise.resolve();
+    if (mapLibreLoaderPromise) return mapLibreLoaderPromise;
+
+    mapLibreLoaderPromise = new Promise((resolve, reject) => {
+      const CSS_HREF = 'https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.css';
+      const JS_SRC = 'https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.js';
+
+      if (!document.querySelector(`link[href="${CSS_HREF}"]`)) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = CSS_HREF;
+        document.head.appendChild(link);
+      }
+
+      const existingScript = document.querySelector(`script[src="${JS_SRC}"]`);
+      if (existingScript) {
+        existingScript.addEventListener('load', () => resolve(), { once: true });
+        existingScript.addEventListener('error', reject, { once: true });
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = JS_SRC;
+      script.async = true;
+      script.addEventListener('load', () => resolve(), { once: true });
+      script.addEventListener('error', reject, { once: true });
+      document.body.appendChild(script);
+    });
+
+    return mapLibreLoaderPromise;
+  }
+
   function initJarabacoaInteractiveMap() {
     const panelEl = document.getElementById('coverage-map-panel');
     const canvasEl = document.getElementById('jarabacoa-interactive-map');
-    if (!panelEl || !canvasEl || !window.maplibregl) return;
+    if (!panelEl || !canvasEl) return;
 
     function hasWebGL() {
       try {
@@ -527,51 +603,83 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!hasWebGL()) return;
 
-    try {
-      const JARABACOA_COORDS = [-70.6400, 19.1168];
-      const map = new window.maplibregl.Map({
-        container: canvasEl,
-        style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
-        center: JARABACOA_COORDS,
-        zoom: 13.8,
-        minZoom: 11.5,
-        maxZoom: 17,
-        cooperativeGestures: true,
-        attributionControl: false,
-      });
+    let mounted = false;
 
-      map.addControl(
-        new window.maplibregl.NavigationControl({ showCompass: false }),
-        'bottom-left'
-      );
+    function mountMap() {
+      if (mounted || !window.maplibregl) return;
+      mounted = true;
 
-      const pinBtn = document.createElement('button');
-      pinBtn.type = 'button';
-      pinBtn.setAttribute('aria-label', 'Jarabacoa, cobertura Bringui');
-      pinBtn.style.cssText =
-        'width:18px;height:18px;border-radius:9999px;background:#ff7a1a;border:3px solid #ffffff;box-shadow:0 4px 14px rgba(17,18,20,0.28);cursor:pointer;';
-      pinBtn.addEventListener('click', () => {
-        map.flyTo({ center: JARABACOA_COORDS, zoom: 14.3, duration: 650 });
-      });
+      try {
+        const JARABACOA_COORDS = [-70.6400, 19.1168];
+        const map = new window.maplibregl.Map({
+          container: canvasEl,
+          style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+          center: JARABACOA_COORDS,
+          zoom: 13.8,
+          minZoom: 11.5,
+          maxZoom: 17,
+          cooperativeGestures: true,
+          attributionControl: false,
+        });
 
-      new window.maplibregl.Marker({ element: pinBtn })
-        .setLngLat(JARABACOA_COORDS)
-        .addTo(map);
+        map.addControl(
+          new window.maplibregl.NavigationControl({ showCompass: false }),
+          'bottom-left'
+        );
 
-      map.on('load', () => {
-        canvasEl.classList.add('is-ready');
-      });
+        const pinBtn = document.createElement('button');
+        pinBtn.type = 'button';
+        pinBtn.setAttribute('aria-label', 'Jarabacoa, cobertura Bringui');
+        pinBtn.style.cssText =
+          'width:18px;height:18px;border-radius:9999px;background:#ff7a1a;border:3px solid #ffffff;box-shadow:0 4px 14px rgba(17,18,20,0.28);cursor:pointer;';
+        pinBtn.addEventListener('click', () => {
+          map.flyTo({ center: JARABACOA_COORDS, zoom: 14.3, duration: 650 });
+        });
 
-      map.on('error', () => {
-        canvasEl.classList.remove('is-ready');
-      });
+        new window.maplibregl.Marker({ element: pinBtn })
+          .setLngLat(JARABACOA_COORDS)
+          .addTo(map);
 
-      if ('ResizeObserver' in window) {
-        const ro = new ResizeObserver(() => map.resize());
-        ro.observe(panelEl);
+        map.on('load', () => {
+          canvasEl.classList.add('is-ready');
+        });
+
+        map.on('error', () => {
+          canvasEl.classList.remove('is-ready');
+        });
+
+        if ('ResizeObserver' in window) {
+          const ro = new ResizeObserver(() => map.resize());
+          ro.observe(panelEl);
+        }
+      } catch {
+        // Mantiene el plano vectorial de respaldo si WebGL o red no responden
       }
-    } catch {
-      // Mantiene el plano vectorial de respaldo si WebGL o red no responden
+    }
+
+    if (window.maplibregl) {
+      mountMap();
+      return;
+    }
+
+    const triggerLoad = () => {
+      loadMapLibreAssets().then(mountMap).catch(() => { });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const targetEl = document.getElementById('mapa') || panelEl;
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            io.disconnect();
+            triggerLoad();
+          }
+        },
+        { rootMargin: '700px 0px' }
+      );
+      io.observe(targetEl);
+    } else {
+      triggerLoad();
     }
   }
 
@@ -645,6 +753,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 alt="${post.alt || 'Publicación de Bringui en Instagram'}"
                 class="reel-cover-img"
                 loading="lazy"
+                decoding="async"
               />
               <div class="reel-scrim" aria-hidden="true"></div>
               <span class="reel-ig-badge" aria-hidden="true">
@@ -874,7 +983,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    if (!window.gsap || !window.ScrollTrigger) return;
+    if (!document.getElementById('inicio') || !window.gsap || !window.ScrollTrigger) return;
 
     const gsap = window.gsap;
 
@@ -1126,6 +1235,43 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
+     11. ÍNDICE ACTIVO EN PÁGINAS LEGALES
+     ------------------------------------------------------------------------ */
+  function initLegalTocActive() {
+    const tocLinks = [...document.querySelectorAll('.legal-toc a')];
+    if (tocLinks.length === 0 || !('IntersectionObserver' in window)) return;
+
+    const sections = tocLinks
+      .map((link) => {
+        const id = link.getAttribute('href')?.replace(/^#/, '');
+        return id ? document.getElementById(id) : null;
+      })
+      .filter(Boolean);
+
+    if (sections.length === 0) return;
+
+    const setActive = (id) => {
+      tocLinks.forEach((link) => {
+        const matches = link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('is-active', matches);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-18% 0px -68% 0px' }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  /* ------------------------------------------------------------------------
      ARRANQUE DE LA PÁGINA
      ------------------------------------------------------------------------ */
   renderStoreBadges();
@@ -1137,5 +1283,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSocialReelsCarousel();
   initSmoothScrollAndAnimations();
   setupStepsTrail();
+  initLegalTocActive();
   refreshIcons();
 });

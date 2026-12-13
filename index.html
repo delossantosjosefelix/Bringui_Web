@@ -12,13 +12,15 @@
   <!-- Tipografías de Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/hero-phone.webp" type="image/webp" fetchpriority="high" />
 
-  <!-- Estilos de Lenis (scroll suave) y MapLibre (mapa interactivo de Jarabacoa) -->
+  <!-- Estilos de Lenis (scroll suave) -->
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.3/dist/lenis.css" />
-  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.css" />
 
   <!-- Tus hojas de estilo limpias -->
   <link rel="stylesheet" href="css/tokens.css" />
@@ -80,7 +82,8 @@
            ================================================================== -->
     <section id="inicio" class="hero-section">
       <div class="hero-bg-layer" aria-hidden="true">
-        <img src="assets/hero-bg-jarabacoa.jpg" alt="" class="hero-bg-photo" decoding="async" />
+        <img src="assets/hero-bg-jarabacoa.webp" alt="" class="hero-bg-photo" width="1920" height="1080"
+          decoding="async" fetchpriority="low" />
         <div class="hero-bg-overlay"></div>
       </div>
 
@@ -99,7 +102,7 @@
 
         <!-- Teléfono flotante superpuesto a la ola blanca -->
         <div class="hero-phone-showcase" id="hero-phone-showcase">
-          <img src="assets/hero-phone.png" alt="Aplicación Bringui en teléfono móvil" class="hero-phone-img" width="900"
+          <img src="assets/hero-phone.webp" alt="Aplicación Bringui en teléfono móvil" class="hero-phone-img" width="900"
             height="1101" decoding="async" fetchpriority="high" />
         </div>
       </div>
@@ -132,8 +135,8 @@
                 <div class="features-screen-window" id="features-screen-window">
                   <div class="features-screen-track" id="features-screen-track"></div>
                 </div>
-                <img src="assets/hand-phone-static.png" class="features-hand-img" width="820" height="897" alt=""
-                  aria-hidden="true" />
+                <img src="assets/hand-phone-static.webp" class="features-hand-img" width="820" height="897" alt=""
+                  loading="lazy" decoding="async" aria-hidden="true" />
               </div>
             </div>
           </div>
@@ -154,8 +157,9 @@
               <div class="how-mascot-stage" id="how-mascot-stage">
                 <div class="how-mascot-halo" aria-hidden="true"></div>
                 <div class="how-mascot-shadow" aria-hidden="true"></div>
-                <img src="assets/mascota-clean.png" alt="Mascota de Bringui señalando los tres pasos"
-                  id="how-mascot-img" class="how-mascot-img" width="420" height="630" loading="lazy" />
+                <img src="assets/mascota-clean.webp" alt="Mascota de Bringui señalando los tres pasos"
+                  id="how-mascot-img" class="how-mascot-img" width="420" height="630" loading="lazy"
+                  decoding="async" />
               </div>
             </div>
 
@@ -189,188 +193,165 @@
     <!-- ==================================================================
            6. COBERTURA EN JARABACOA (MAPA INTERACTIVO IZQUIERDA + PASOLA DERECHA)
            ================================================================== -->
-        <section id="mapa" class="coverage-section">
-          <div class="coverage-split">
-            <div class="coverage-map-panel" id="coverage-map-panel">
-              <div id="jarabacoa-interactive-map" class="coverage-gl-canvas" role="region"
-                aria-label="Mapa de Jarabacoa, República Dominicana"></div>
+    <section id="mapa" class="coverage-section">
+      <div class="coverage-split">
+        <div class="coverage-map-panel" id="coverage-map-panel">
+          <div id="jarabacoa-interactive-map" class="coverage-gl-canvas" role="region"
+            aria-label="Mapa de Jarabacoa, República Dominicana"></div>
 
-                  <!-- Curva superior blanca: continuidad orgánica sin línea recta -->
-                  <svg class="coverage-wave-top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-                    <path fill="#ffffff" d="M0,0 L1440,0 L1440,34 C1120,88 760,6 410,54 C205,82 85,62 0,36 Z" />
-                  </svg>
-
-                  <!-- Curva vertical derecha en escritorio separando el mapa gris del blanco derecho -->
-                  <svg class="coverage-wave-right" viewBox="0 0 180 700" preserveAspectRatio="none" aria-hidden="true">
-                    <path fill="#ffffff" d="M180,0 L62,0 C12,155 138,325 68,515 C38,598 55,658 88,700 L180,700 Z" />
-                  </svg>
-                </div>
-
-                    <div class="coverage-right-col">
-                      <div class="coverage-right-inner">
-                        <div class="coverage-copy">
-                          <h2 class="section-title">Cobertura real en Jarabacoa.</h2>
-                          <p class="section-desc">
-                            Llegamos a cada rincón de Jarabacoa — desde el centro y tus restaurantes favoritos
-                            hasta las zonas residenciales — para que pidas comida, viajes o servicios sin
-                            salir de una sola app.
-                          </p>
-                        </div>
-
-                        <div class="coverage-scooter-col">
-                          <div class="coverage-scooter-stage" id="coverage-scooter-stage">
-                            <div class="coverage-scooter-halo" aria-hidden="true"></div>
-                            <div class="coverage-scooter-shadow" aria-hidden="true"></div>
-                            <img src="assets/mascota-pasola.png"
-                              alt="Mascota de Bringui en pasola de delivery en Jarabacoa" class="coverage-scooter-img"
-                              width="720" height="1099" loading="lazy" />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-        </section>
-
-      <!-- ==================================================================
-           7. NUESTRAS REDES (CARRUSEL 3D DE REELS DE INSTAGRAM)
-           ================================================================== -->
-      <section id="redes" class="section-pad socials-section">
-        <div class="container">
-          <div class="socials-header">
-            <h2 class="section-title">Nuestras redes.</h2>
-            <p class="section-desc">
-              Lo último de Bringui en Jarabacoa directo desde nuestro Instagram.
-            </p>
-
-            <div class="social-circles">
-              <a
-                href="https://www.instagram.com/bringuiapp/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram de Bringui"
-                class="btn-tactile social-circle-btn"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-                  <circle cx="12" cy="12" r="4"></circle>
-                  <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle>
-                </svg>
-              </a>
-              <a
-                href="https://www.tiktok.com/@bringuiapp"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="TikTok de Bringui"
-                class="btn-tactile social-circle-btn"
-              >
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M16.6 5.8A4.8 4.8 0 0 1 15.2 2h-3.1v13.2a2.8 2.8 0 1 1-2-2.7V9.3a6 6 0 1 0 5.1 5.9V8.6a7.9 7.9 0 0 0 4.6 1.5V7a4.8 4.8 0 0 1-3.2-1.2Z"></path>
-                </svg>
-              </a>
-              <a
-                href="https://www.facebook.com/profile.php?id=61582981433842"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook de Bringui"
-                class="btn-tactile social-circle-btn"
-              >
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M13.8 21v-8.1h2.7l.4-3.1h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H8v3.1h2.7V21h3.1Z"></path>
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <div
-            class="reels-carousel"
-            id="reels-carousel"
-            tabindex="0"
-            aria-roledescription="carrusel"
-            aria-label="Publicaciones recientes de Instagram de Bringui"
-          >
-            <div class="reels-stage" id="reels-stage"></div>
-
-            <div class="reels-controls">
-              <button
-                type="button"
-                id="reels-prev"
-                class="btn-tactile reels-nav-btn"
-                aria-label="Publicación anterior"
-              >
-                <i data-lucide="chevron-left" width="18" height="18" aria-hidden="true"></i>
-              </button>
-              <div id="reels-dots" class="reels-dots" role="tablist" aria-label="Seleccionar publicación"></div>
-              <button
-                type="button"
-                id="reels-next"
-                class="btn-tactile reels-nav-btn"
-                aria-label="Siguiente publicación"
-              >
-                <i data-lucide="chevron-right" width="18" height="18" aria-hidden="true"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-        <!-- ==================================================================
-           8. PARA NEGOCIOS LOCALES + MONTAÑA DEL FOOTER CON MANO Y DESCARGA
-           ================================================================== -->
-        <section id="negocios" class="closing-bridge-section">
-          <!-- Montaña oscura ascendente hacia la derecha (escritorio) -->
-          <svg class="closing-mountain-svg closing-mountain-svg--desktop" viewBox="0 0 1440 480"
-            preserveAspectRatio="none" aria-hidden="true">
-            <path fill="#111214"
-              d="M0,452 C220,452 400,442 520,348 C630,260 700,92 910,38 C1085,6 1260,6 1440,6 L1440,480 L0,480 Z" />
+          <!-- Curva superior blanca: continuidad orgánica sin línea recta -->
+          <svg class="coverage-wave-top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#ffffff" d="M0,0 L1440,0 L1440,34 C1120,88 760,6 410,54 C205,82 85,62 0,36 Z" />
           </svg>
 
-          <div class="closing-grid">
-            <div class="business-content">
-              <h2 class="section-title">Tu próximo cliente ya está cerca.</h2>
-              <p class="section-desc" style="max-width: 50ch">
-                Recibe pedidos, organiza tu operación y haz crecer tu negocio con una vitrina creada
-                para los comercios de Jarabacoa.
+          <!-- Curva vertical derecha en escritorio separando el mapa gris del blanco derecho -->
+          <svg class="coverage-wave-right" viewBox="0 0 180 700" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#ffffff" d="M180,0 L62,0 C12,155 138,325 68,515 C38,598 55,658 88,700 L180,700 Z" />
+          </svg>
+        </div>
+
+        <div class="coverage-right-col">
+          <div class="coverage-right-inner">
+            <div class="coverage-copy">
+              <h2 class="section-title">Cobertura real en Jarabacoa.</h2>
+              <p class="section-desc">
+                Llegamos a cada rincón de Jarabacoa — desde el centro y tus restaurantes favoritos
+                hasta las zonas residenciales — para que pidas comida, viajes o servicios sin
+                salir de una sola app.
               </p>
             </div>
 
-            <!-- Curva ascendente solo en móvil/tablet (< 1024px) -->
-            <div class="closing-mobile-bridge" aria-hidden="true">
-              <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
-                <path fill="#111214"
-                  d="M0,152 C320,152 680,136 980,82 C1180,46 1320,18 1440,8 L1440,160 L0,160 Z" />
-              </svg>
-            </div>
-
-            <div class="closing-mountain-panel" id="descargar">
-              <div class="closing-download-box">
-                <h2 class="closing-download-label">Lleva Bringui contigo.</h2>
-                <div class="closing-rating" aria-label="Calificación 5 de 5 estrellas">
-                  <span class="closing-stars" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.4z"/></svg>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.4z"/></svg>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.4z"/></svg>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.4z"/></svg>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.4z"/></svg>
-                  </span>
-                  <span class="closing-rating-text">5.0 en App Store y Google Play</span>
-                </div>
-                <div class="store-badges closing-store-badges" data-store-badges="glass"></div>
+            <div class="coverage-scooter-col">
+              <div class="coverage-scooter-stage" id="coverage-scooter-stage">
+                <div class="coverage-scooter-halo" aria-hidden="true"></div>
+                <div class="coverage-scooter-shadow" aria-hidden="true"></div>
+                <img src="assets/mascota-pasola.webp" alt="Mascota de Bringui en pasola de delivery en Jarabacoa"
+                  class="coverage-scooter-img" width="720" height="1099" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
+        </div>
+    </section>
 
-          <!-- Mano animada anclada al extremo derecho, suavemente difuminada hacia el footer -->
-          <div class="closing-hand-wrap" id="footer-hand-stage" aria-hidden="true">
-            <div class="closing-hand-glow"></div>
-            <img
-              src="assets/hero-hand-phone.gif"
-              alt=""
-              class="closing-hand-gif"
-              width="480"
-              height="700"
-              loading="lazy"
-            />
+    <!-- ==================================================================
+           7. NUESTRAS REDES (CARRUSEL 3D DE REELS DE INSTAGRAM)
+           ================================================================== -->
+    <section id="redes" class="section-pad socials-section">
+      <div class="container">
+        <div class="socials-header">
+          <h2 class="section-title">Nuestras redes.</h2>
+          <p class="section-desc">
+            Lo último de Bringui en Jarabacoa directo desde nuestro Instagram.
+          </p>
+
+          <div class="social-circles">
+            <a href="https://www.instagram.com/bringuiapp/" target="_blank" rel="noreferrer"
+              aria-label="Instagram de Bringui" class="btn-tactile social-circle-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </a>
+            <a href="https://www.tiktok.com/@bringuiapp" target="_blank" rel="noreferrer" aria-label="TikTok de Bringui"
+              class="btn-tactile social-circle-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M16.6 5.8A4.8 4.8 0 0 1 15.2 2h-3.1v13.2a2.8 2.8 0 1 1-2-2.7V9.3a6 6 0 1 0 5.1 5.9V8.6a7.9 7.9 0 0 0 4.6 1.5V7a4.8 4.8 0 0 1-3.2-1.2Z">
+                </path>
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61582981433842" target="_blank" rel="noreferrer"
+              aria-label="Facebook de Bringui" class="btn-tactile social-circle-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M13.8 21v-8.1h2.7l.4-3.1h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H8v3.1h2.7V21h3.1Z">
+                </path>
+              </svg>
+            </a>
           </div>
-        </section>
+        </div>
+
+        <div class="reels-carousel" id="reels-carousel" tabindex="0" aria-roledescription="carrusel"
+          aria-label="Publicaciones recientes de Instagram de Bringui">
+          <div class="reels-stage" id="reels-stage"></div>
+
+          <div class="reels-controls">
+            <button type="button" id="reels-prev" class="btn-tactile reels-nav-btn" aria-label="Publicación anterior">
+              <i data-lucide="chevron-left" width="18" height="18" aria-hidden="true"></i>
+            </button>
+            <div id="reels-dots" class="reels-dots" role="tablist" aria-label="Seleccionar publicación"></div>
+            <button type="button" id="reels-next" class="btn-tactile reels-nav-btn" aria-label="Siguiente publicación">
+              <i data-lucide="chevron-right" width="18" height="18" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+           8. PARA NEGOCIOS LOCALES + MONTAÑA DEL FOOTER CON MANO Y DESCARGA
+           ================================================================== -->
+    <section id="negocios" class="closing-bridge-section">
+      <!-- Montaña oscura ascendente hacia la derecha (escritorio) -->
+      <svg class="closing-mountain-svg closing-mountain-svg--desktop" viewBox="0 0 1440 480" preserveAspectRatio="none"
+        aria-hidden="true">
+        <path fill="#111214"
+          d="M0,452 C220,452 400,442 520,348 C630,260 700,92 910,38 C1085,6 1260,6 1440,6 L1440,480 L0,480 Z" />
+      </svg>
+
+      <div class="closing-grid">
+        <div class="business-content">
+          <h2 class="section-title">Tu próximo cliente ya está cerca.</h2>
+          <p class="section-desc" style="max-width: 50ch">
+            Recibe pedidos, organiza tu operación y haz crecer tu negocio con una vitrina creada
+            para los comercios de Jarabacoa.
+          </p>
+        </div>
+
+        <!-- Curva ascendente solo en móvil/tablet (< 1024px) -->
+        <div class="closing-mobile-bridge" aria-hidden="true">
+          <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+            <path fill="#111214" d="M0,152 C320,152 680,136 980,82 C1180,46 1320,18 1440,8 L1440,160 L0,160 Z" />
+          </svg>
+        </div>
+
+        <div class="closing-mountain-panel" id="descargar">
+          <div class="closing-download-box">
+            <h2 class="closing-download-label">Lleva Bringui contigo.</h2>
+            <div class="closing-rating" aria-label="Calificación 5 de 5 estrellas">
+              <span class="closing-stars" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.4z" />
+                </svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.4z" />
+                </svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.4z" />
+                </svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.4z" />
+                </svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.4z" />
+                </svg>
+              </span>
+              <span class="closing-rating-text">5.0 en App Store y Google Play</span>
+            </div>
+            <div class="store-badges closing-store-badges" data-store-badges="glass"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mano animada anclada al extremo derecho, suavemente difuminada hacia el footer -->
+      <div class="closing-hand-wrap" id="footer-hand-stage" aria-hidden="true">
+        <div class="closing-hand-glow"></div>
+        <img src="assets/hero-hand-phone.webp" alt="" class="closing-hand-gif" width="480" height="700" loading="lazy"
+          decoding="async" />
+      </div>
+    </section>
   </main>
 
   <!-- ====================================================================
@@ -381,7 +362,8 @@
       <div class="footer-top">
         <div class="footer-brand-col">
           <a href="#inicio" class="brand-logo" aria-label="Volver al inicio">
-            <img src="assets/logo-camel-white.png" alt="" width="30" height="31" aria-hidden="true" />
+            <img src="assets/logo-camel-white.png" alt="" width="30" height="31" loading="lazy" decoding="async"
+              aria-hidden="true" />
             <span class="brand-wordmark" style="color: #ffffff">bringui</span>
           </a>
           <p class="footer-desc">
@@ -417,9 +399,9 @@
           <div>
             <h3 class="footer-col-title">Legal</h3>
             <ul class="footer-list">
-              <li><a href="/politicas">Privacidad</a></li>
-              <li><a href="/terminos">Términos</a></li>
-              <li><a href="/aml">Prevención AML</a></li>
+              <li><a href="privacidad.html">Privacidad</a></li>
+              <li><a href="terminos.html">Términos</a></li>
+              <li><a href="aml.html">Prevención AML</a></li>
             </ul>
           </div>
         </div>
@@ -463,7 +445,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.3.3/dist/lenis.min.js" defer></script>
-  <script src="https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.js" defer></script>
 
   <!-- Tu código JavaScript limpio y fácil de leer -->
   <script src="js/data.js" defer></script>
